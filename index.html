@@ -116,8 +116,8 @@ $('btnPrefix').onclick = function(){
   var r = UnitLib.convertPrefix(v, from, to);
   if (!r.ok) { fail($('outPrefix'), r.reason); return; }
   table($('outPrefix'), [
-    ['Given', UnitLib.autoFormat(v, 6) + ' ' + from + 'units'],
-    ['Result', UnitLib.autoFormat(r.value, 6) + ' ' + to + 'units'],
+    ['Given', UnitLib.autoFormat(v, 6) + ' ' + (from ? from + ' ' : '') + 'units'],
+    ['Result', UnitLib.autoFormat(r.value, 6) + ' ' + (to ? to + ' ' : '') + 'units'],
     ['Power of ten moved', String(r.exponent)],
     ['Prefixes', (from === '' ? 'none' : from) + ' to ' + (to === '' ? 'none' : to)]
   ]);
